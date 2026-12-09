@@ -153,6 +153,7 @@ function WeddingApp() {
             transition={{ duration: 0.8 }}
           >
             <Envelope
+            guestName={guestName}
               onOpen={handleMusic}
               onComplete={() => setShowWedding(true)}
             />

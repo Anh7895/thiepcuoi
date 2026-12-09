@@ -1,5 +1,6 @@
 
 import { motion } from 'motion/react'
+import WeddingEvent from './WeddingEvent'
 import { Heart, CalendarDays, MapPin } from 'lucide-react'
 
 function WeddingPage({ guestName = 'Quý khách' }) {
@@ -134,7 +135,8 @@ function WeddingPage({ guestName = 'Quý khách' }) {
         </p>
 
       </section>
-
+{/* Thông tin tiệc cưới */}
+      <WeddingEvent />
     </motion.main>
   )
 }

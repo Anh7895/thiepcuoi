@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
 import { Sparkles } from 'lucide-react'
 
-function Envelope({ onOpen, onComplete }) {
+function Envelope({ onOpen, onComplete, guestName = 'Quý khách'}) {
   const [opened, setOpened] = useState(false)
 
   // Tạo cánh hoa
@@ -33,27 +33,83 @@ function Envelope({ onOpen, onComplete }) {
   }
 
   return (
-    <div className="relative min-h-screen bg-[#26070d] flex flex-col items-center justify-center overflow-hidden px-4">
+    <div className="
+  relative
+  min-h-screen
+  bg-[#26070d]
+  flex
+  flex-col
+  items-center
+  justify-center
+  overflow-hidden
+  px-4
+  py-8
+  md:py-0
+">
 
       {/* Ánh sáng trang trí */}
       <div className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_center,_rgba(120,20,40,0.22),_transparent_65%)]" />
 
-      {/* Tiêu đề */}
-      <motion.div
-        initial={{ opacity: 0, y: -20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 1 }}
-        className="relative z-10 text-center mb-12"
-      >
-        <Sparkles
-          className="mx-auto text-[#e5c477] mb-5"
-          size={34}
-        />
+      
+{/* Tiêu đề và tên khách mời */}
+<motion.div
+  initial={{ opacity: 0, y: -20 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 1 }}
+  className="relative z-10 text-center mb-4 md:mb-8 px-4 w-full max-w-[600px]"
+>
+  <Sparkles
+    className="mx-auto text-[#e5c477] mb-5"
+    size={34}
+  />
 
-        <p className="text-[#d8b66d] tracking-[0.5em] text-xs">
-          WEDDING INVITATION
-        </p>
-      </motion.div>
+  <p className="text-[#d8b66d] tracking-[0.5em] text-xs">
+    WEDDING INVITATION
+  </p>
+
+  {/* Kính mời và tên khách mời từ Firebase */}
+  <motion.div
+    initial={{ opacity: 0, y: 10 }}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.8, delay: 0.5 }}
+    className="mt-6"
+  >
+    <p className="text-[#e9ce93] text-xs sm:text-sm tracking-[0.25em]">
+      TRÂN TRỌNG KÍNH MỜI
+    </p>
+
+    {/* Tên khách mời */}
+    <h2
+      className="
+        mt-3
+        font-serif
+        italic
+        text-2xl
+        sm:text-3xl
+        md:text-4xl
+        text-[#ffe6ad]
+        leading-snug
+        break-words
+        drop-shadow-lg
+      "
+    >
+      {guestName}
+    </h2>
+
+    {/* Hoa văn trang trí */}
+    <div className="flex items-center justify-center gap-3 mt-4">
+      <span className="w-14 h-px bg-[#d6b36b]/60" />
+
+      <span className="text-[#e5c477] text-lg">
+        ❀
+      </span>
+
+      <span className="w-14 h-px bg-[#d6b36b]/60" />
+    </div>
+
+  </motion.div>
+</motion.div>
+
 
       {/* Cánh hoa */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -93,6 +149,7 @@ function Envelope({ onOpen, onComplete }) {
   animate={{ opacity: 1, x: 0 }}
   transition={{ duration: 1.2, delay: 0.4 }}
   className="
+  hidden md:block
     absolute
     left-[1%] sm:left-[5%] lg:left-[12%]
     top-1/2
@@ -108,6 +165,7 @@ function Envelope({ onOpen, onComplete }) {
 
 {/* Chú rể bên phải */}
 <div className="
+hidden md:block
   absolute
   right-[1%] sm:right-[5%] lg:right-[12%]
   top-[40%]
@@ -129,6 +187,7 @@ function Envelope({ onOpen, onComplete }) {
   animate={{ opacity: 1, x: 0 }}
   transition={{ duration: 1.2, delay: 0.6 }}
   className="
+   hidden md:block
     absolute
     right-[10%] sm:right-[10%] lg:right-[5%]
     top-1/2
@@ -143,6 +202,78 @@ max-w-[500px]
   saturate-[0.9]
   "
 />
+
+{/* Cô dâu và chú rể - Chỉ hiển thị trên mobile */}
+<div
+  className="
+    md:hidden
+    relative
+    z-[5]
+    flex
+    items-end
+    justify-center
+    w-full
+    max-w-[360px]
+    mx-auto
+    gap-3
+    mb-5
+    pointer-events-none
+  "
+>
+  {/* Cô dâu */}
+  <motion.img
+    src="/images/bride.png"
+    alt="Cô dâu"
+    initial={{
+      opacity: 0,
+      x: -25
+    }}
+    animate={{
+      opacity: 1,
+      x: 0
+    }}
+    transition={{
+      duration: 1.2,
+      delay: 0.4
+    }}
+    className="
+      w-[42%]
+      h-[180px]
+      sm:h-[220px]
+      object-contain
+      object-bottom
+      drop-shadow-xl
+    "
+  />
+
+  {/* Chú rể */}
+  <motion.img
+    src="/images/groom.png"
+    alt="Chú rể"
+    initial={{
+      opacity: 0,
+      x: 25
+    }}
+    animate={{
+      opacity: 1,
+      x: 0
+    }}
+    transition={{
+      duration: 1.2,
+      delay: 0.6
+    }}
+    className="
+      w-[48%]
+      h-[180px]
+      sm:h-[220px]
+      object-contain
+      object-bottom
+      drop-shadow-xl
+      brightness-[0.96]
+      saturate-[0.9]
+    "
+  />
+</div>
 
       {/* Phong bì */}
       <motion.div
@@ -325,7 +456,7 @@ max-w-[500px]
           duration: 2,
           repeat: Infinity,
         }}
-        className="relative z-10 text-center mt-10"
+        className="relative z-10 text-center mt-5 md:mt-10"
       >
         <p className="text-[#e5c477] text-xs tracking-[0.2em]">
           CHẠM VÀO CHỮ HỶ ĐỂ MỞ THIỆP

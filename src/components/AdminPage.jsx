@@ -88,13 +88,17 @@ function AdminPage() {
     return unsubscribe
   }, [isAdmin])
 
-  // Tạo đường dẫn riêng
-  const generateLink = (id) => {
-    const url = new URL('/', window.location.origin)
-    url.searchParams.set('guest', id)
-    return url.toString()
-  }
+ // Tạo đường dẫn thiệp cưới
+const generateLink = (id) => {
+  const url = new URL(
+    '/',
+    import.meta.env.VITE_WEDDING_URL
+  )
 
+  url.searchParams.set('guest', id)
+
+  return url.toString()
+}
   // Thêm hoặc cập nhật khách mời
   const handleSubmit = async (e) => {
     e.preventDefault()
